@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="492" viewBox="0 0 1120 492" role="img" aria-labelledby="title description">
+<title id="title">Private access to Blob Storage</title><desc id="description">Two private subnets connect one Linux VM to a Blob private endpoint. The DNS zone is linked to the VNet. Removing this link changes resolution without removing the endpoint.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="2" cy="2" r="1.2" fill="#dbe5f1"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#3972ad"/></marker>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#162f4b}.tag{font-size:14px;letter-spacing:1.6px;font-weight:700;fill:#365b84}.bold{font-size:21px;font-weight:700}.small{font-size:17px;fill:#41607f}.wire{stroke:#3972ad;stroke-width:3;fill:none;marker-end:url(#arrow)}.white{fill:white}.muted{fill:#b5d9ff}.ok{fill:#006b61}.fault{fill:#b73827}</style></defs>
+<rect width="1118" x="1" y="1" height="490" rx="18" fill="#f7faff" stroke="#cbdaeb"/>
+<rect width="1116" x="2" y="2" height="488" rx="18" fill="url(#grid)"/>
+<path d="M18 1H1102Q1119 1 1119 19V94H1V19Q1 1 18 1" fill="#102741"/>
+<text x="34" y="32" class="tag muted">AZURE INFRASTRUCTURE INCIDENT COPILOT</text><text x="32" y="70" class="bold white" style="font-size:29px">Private access to Blob Storage</text>
+<text x="1084" y="56" text-anchor="end" class="tag muted">TOPOLOGY   /   INC-042</text>
+<rect x="26" y="119" width="762" height="242" rx="15" fill="#eaf3ff" stroke="#588abf" stroke-dasharray="7 5"/>
+<text x="48" y="147" class="tag">VNET-LAB   /   10.20.0.0/16</text><text x="768" y="147" text-anchor="end" class="small">No public VM address</text>
+<rect x="44" y="161" width="283" height="182" rx="12" fill="#fff" stroke="#bbd3ed"/>
+<rect x="476" y="161" width="293" height="182" rx="12" fill="#fff" stroke="#bbd3ed"/>
+<text x="185" y="187" class="tag" text-anchor="middle">WORKLOAD   /   NSG</text>
+<text x="622" y="187" class="tag" text-anchor="middle">ENDPOINTS</text>
+<g transform="translate(185 236)">
+<rect x="-32" y="-32" width="64" height="64" rx="14" fill="#1860bc"/>
+<path d="M-19-15H19V11H-19ZM0 11V17M-10 17H10M-10-8L-4-2L-10 4M2 4H10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="61" class="bold" text-anchor="middle">Linux VM</text>
+<text y="86" class="small" text-anchor="middle">10.20.1.0/24</text></g>
+<g transform="translate(622 236)">
+<rect x="-32" y="-32" width="64" height="64" rx="14" fill="#007979"/>
+<path d="M-5-5L4-14A9 9 0 1 1 17-1L7 9M6 4L-4 14A9 9 0 1 1-17 1L-7-9M-6 6L6-6" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="61" class="bold" text-anchor="middle">Private endpoint</text>
+<text y="86" class="small" text-anchor="middle">10.20.2.0/24</text></g>
+<g transform="translate(967 236)">
+<rect x="-32" y="-32" width="64" height="64" rx="14" fill="#314781"/>
+<path d="M-17-12C-17-21 17-21 17-12V13C17 22-17 22-17 13ZM-17-12C-17-3 17-3 17-12M-17 0C-17 9 17 9 17 0" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="61" class="bold" text-anchor="middle">Blob Storage</text>
+<text y="86" class="small" text-anchor="middle">Public access off</text></g>
+<path class="wire" d="M327 236H476"/><path class="wire" d="M769 236H918"/>
+<text x="401" y="221" text-anchor="middle" class="small">TLS · 443</text><text x="843" y="221" text-anchor="middle" class="small">Private Link</text>
+<path d="M185 361V420H472" fill="none" stroke="#c9432d" stroke-width="3.5" stroke-dasharray="7 6"/>
+<circle cx="313" cy="420" r="15" fill="#bf3e2e"/><path stroke="white" stroke-width="3" d="M307 414L319 426M307 426L319 414"/>
+<text x="313" y="395" text-anchor="middle" class="bold fault" style="font-size:18px">Fault · remove VNet link</text>
+<text x="313" y="458" text-anchor="middle" class="small">Only this link changes</text>
+<rect x="476" y="385" rx="12" width="610" height="81" fill="white" stroke="#acc9e6"/>
+<text x="502" y="417" class="bold">Private DNS zone</text>
+<text x="502" y="444" class="small">privatelink.blob.core.windows.net</text>
+<text x="1059" y="417" text-anchor="end" class="tag ok">ZONE GROUP</text>
+<text x="1059" y="444" text-anchor="end" class="small">A record → endpoint IP</text>
+</svg>

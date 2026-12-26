@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480" role="img" aria-labelledby="title description">
+<title id="title">From evidence to a verified repair</title><desc id="description">Synthetic monitor, activity and inventory records support a diagnosis. Only a learner can apply the change. Every repair requires DNS, TLS and access checks.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="2" cy="2" r="1.2" fill="#dbe5f1"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#3972ad"/></marker>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#162f4b}.tag{font-size:14px;letter-spacing:1.6px;font-weight:700;fill:#365b84}.bold{font-size:21px;font-weight:700}.small{font-size:17px;fill:#41607f}.wire{stroke:#3972ad;stroke-width:3;fill:none;marker-end:url(#arrow)}.white{fill:white}.muted{fill:#b5d9ff}.ok{fill:#006b61}.fault{fill:#b73827}</style></defs>
+<rect width="1118" x="1" y="1" height="478" rx="18" fill="#f7faff" stroke="#cbdaeb"/>
+<rect width="1116" x="2" y="2" height="476" rx="18" fill="url(#grid)"/>
+<path d="M18 1H1102Q1119 1 1119 19V94H1V19Q1 1 18 1" fill="#102741"/>
+<text x="34" y="32" class="tag muted">INCIDENT WORKFLOW</text><text x="32" y="70" class="bold white" style="font-size:29px">From evidence to a verified repair</text>
+<text x="1084" y="56" text-anchor="end" class="tag muted">READ  /  DECIDE  /  VERIFY</text>
+
+<path d="M301 154H326V237H363M301 319H326V237M301 237H326M579 237H620M836 237H877" class="wire"/>
+<g transform="translate(30 119)"><rect width="271" height="70" rx="11" fill="white" stroke="#bcd0e5"/><text x="18" y="28" class="bold" style="font-size:19px">Azure Monitor</text><text x="18" y="52" class="small">MON-03 · Probe result</text></g>
+<g transform="translate(30 202)"><rect width="271" height="70" rx="11" fill="white" stroke="#bcd0e5"/><text x="18" y="28" class="bold" style="font-size:19px">Activity Log</text><text x="18" y="52" class="small">ACT-07 · Link deletion</text></g>
+<g transform="translate(30 285)"><rect width="271" height="70" rx="11" fill="white" stroke="#bcd0e5"/><text x="18" y="28" class="bold" style="font-size:19px">Resource Graph</text><text x="18" y="52" class="small">ARG-12 · Inventory</text></g>
+<g transform="translate(363 155)"><rect width="216" height="164" fill="#deedff" rx="13" stroke="#1c548e" stroke-opacity=".3"/><text x="19" y="31" class="tag" style="fill:#1c548e">01   /   ANALYZE</text><text x="19" y="69" class="bold" style="font-size:24px">Copilot</text><text x="19" y="107" class="small">Cite the records</text><text x="19" y="132" class="small">Explain uncertainty</text></g>
+<g transform="translate(620 155)"><rect width="216" height="164" fill="#fff0d9" rx="13" stroke="#904f01" stroke-opacity=".3"/><text x="19" y="31" class="tag" style="fill:#904f01">02   /   APPROVE</text><text x="19" y="69" class="bold" style="font-size:24px">Learner</text><text x="19" y="107" class="small">Review the diff</text><text x="19" y="132" class="small">Accept or reject</text></g>
+<g transform="translate(877 155)"><rect width="216" height="164" fill="#d9f3ee" rx="13" stroke="#066559" stroke-opacity=".3"/><text x="19" y="31" class="tag" style="fill:#066559">03   /   APPLY</text><text x="19" y="69" class="bold" style="font-size:24px">Terraform</text><text x="19" y="107" class="small">Restore one link</text><text x="19" y="132" class="small">Keep access private</text></g>
+<path d="M985 319V383" class="wire"/>
+<rect x="30" y="384" width="1062" height="72" rx="13" fill="#122f50"/>
+<text x="54" y="426" class="tag muted">VERIFY</text><text x="176" y="428" class="bold white">Exact private IP</text><text x="381" y="428" class="bold white">TLS on 443</text><text x="541" y="428" class="bold white">Public access off</text><text x="763" y="428" class="bold white">No Terraform drift</text>
+</svg>

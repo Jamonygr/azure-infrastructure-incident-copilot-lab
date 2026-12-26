@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Incident Copilot · INC-042</title>
+<style>/*INLINE_STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><path d="M2 25l16 9 16-9-16-9z" fill="#33ccbb"/><path d="M2 18l16 9 16-9-16-9z" fill="#1582ff" stroke="#101f36" stroke-width="2"/><path d="M2 11l16 9 16-9-16-9z" fill="#aed9ff"/><path d="m11 11 7 4 7-4-7-4z" fill="#12396b"/></svg>Incident Copilot<span>Azure infrastructure lab</span></div>
+<div class="badge" id="mode"></div>
+</div></header>
+<main class="wrap">
+<div class="eyebrow"><span>INC-042</span> <b>/</b> PRIVATE CONNECTIVITY</div>
+<div class="title"><h1 id="heading"></h1><span id="state" class="pill"></span></div>
+<p class="subtitle" id="subtitle"></p>
+<nav aria-label="Investigation">
+<button data-view="overview" aria-current="page">Overview</button>
+<button data-view="evidence">Evidence <small id="count"></small></button>
+<button data-view="verify">Repair &amp; verify</button>
+</nav>
+<section id="overview" aria-label="Overview">
+<div class="grid">
+<article class="card topology">
+<div class="cardtop"><h2>Network path</h2><span class="overline" id="mapLabel"></span></div>
+<div class="map">
+<svg viewBox="0 0 610 274" role="img" aria-labelledby="mapTitle mapDesc">
+<title id="mapTitle">Private Blob connection</title><desc id="mapDesc"></desc>
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c6d6e5"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#7195b7"/></marker>
+</defs>
+<rect width="610" height="274" fill="url(#dots)"/>
+<rect x="14" y="12" width="394" height="164" fill="#eaf3ff" fill-opacity=".92" stroke="#8ab6e1" stroke-dasharray="6 4" rx="13"/>
+<text x="31" y="36" font-size="12" font-weight="700" fill="#325f8b" letter-spacing="1">VNET-LAB</text>
+<text x="391" y="36" text-anchor="end" fill="#547495" font-size="13">10.20.0.0/16</text>
+<g stroke="#7195b7" fill="none" stroke-width="2" marker-end="url(#arrow)">
+<path d="M126 81H279"/><path d="M350 81H484"/></g>
+<g text-anchor="middle" fill="#516a82" font-size="13"><text x="202" y="70">TLS · 443</text><text x="418" y="70">Private Link</text></g>
+<g transform="translate(95 81)"><rect x="-28" y="-28" width="56" height="56" rx="14" fill="#1666bf"/>
+<path d="M-16-13H16V9H-16ZM0 9V15M-10 15H10" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M-8-7l5 5-5 5M1 3H8" stroke="#bce3ff" stroke-width="2" fill="none"/></g>
+<g transform="translate(316 81)"><rect x="-28" y="-28" width="56" height="56" rx="14" fill="#087f82"/>
+<g fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M-5-4l8-8a8 8 0 1 1 11 11L6 7M5 4l-8 8a8 8 0 1 1-11-11l8-8M-5 5L5-5"/></g></g>
+<g transform="translate(519 81)"><rect x="-28" y="-28" width="56" height="56" rx="14" fill="#344c8b"/>
+<path d="M-15-11V11C-15 19 15 19 15 11V-11M-15 0C-15 8 15 8 15 0" fill="none" stroke="white" stroke-width="2"/>
+<ellipse cy="-11" rx="15" ry="5" fill="#97c6ff" stroke="white" stroke-width="2"/></g>
+<g text-anchor="middle" fill="#172e4a" font-size="15" font-weight="650">
+<text x="95" y="131">Linux VM</text><text x="316" y="131">Private endpoint</text><text x="519" y="131">Blob Storage</text></g>
+<g text-anchor="middle" font-size="13" fill="#43607c">
+<text x="95" y="151">vm-probe</text><text x="316" y="151" id="peIp"></text><text x="519" y="151">Public access off</text></g>
+<g id="dnsTarget">
+<path d="M95 176V225H287" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4" class="dynamic"/>
+<g transform="translate(165 225)"><circle r="13" class="dynamic" fill="currentColor"/><path id="linkIcon" stroke="white" stroke-linecap="round" stroke-width="2.5" fill="none"/></g>
+<text x="189" y="206" text-anchor="middle" class="dynamic" font-size="14" font-weight="650" fill="currentColor" id="linkLabel"></text>
+<rect x="287" y="192" width="307" height="66" rx="10" fill="white" stroke="#c1d5e8"/>
+<circle cx="317" cy="225" r="15" stroke="#1368bd" stroke-width="2" fill="#f3f8ff"/><ellipse cx="317" cy="225" rx="6" ry="15" stroke="#1368bd" stroke-width="1.7" fill="none"/>
+<path d="M302 225H332" stroke="#1368bd" stroke-width="2"/>
+<text x="344" y="221" font-size="15" font-weight="650" fill="#172e4a">Private DNS zone</text>
+<text x="344" y="240" font-size="13" fill="#4a6480">privatelink.blob.core.windows.net</text>
+</g>
+</svg>
+</div>
+<div class="mapfoot"><span id="mapNote"></span><button class="link" id="pathRecord">Inspect probe →</button></div>
+</article>
+<article class="card diagnosis">
+<div class="cardtop"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3L13 10L20 13L13 16L10 23L7 16L0 13L7 10ZM19 0L20.5 4.5L25 6L20.5 7.5L19 12L17.5 7.5L13 6L17.5 4.5Z"/></svg>Analysis</h2><span class="engine" id="engine"></span></div>
+<h3 id="diagnosis"></h3><p id="reason"></p>
+<div id="citations" class="chips"></div>
+<div class="note" id="uncertainty"></div>
+<button class="primary" data-view="verify" id="review">Review proposed repair <span aria-hidden="true">→</span></button>
+</article>
+</div>
+<article class="card timeline"><div class="cardtop"><h2>Incident timeline</h2><span class="overline">SYNTHETIC · 16 MAR 2026 · UTC</span></div>
+<div id="timeline"></div></article>
+</section>
+<section id="evidence" aria-label="Evidence" hidden>
+<article class="card"><div class="cardtop"><h2>Evidence explorer</h2><span class="overline">SYNTHETIC ONLY</span></div>
+<p>Inspect the original records before accepting the diagnosis. A write event by itself does not prove which rule changed.</p>
+<div class="filters" role="group" aria-label="Filter evidence" id="filters"></div><div id="records"></div></article>
+<article class="card"><h2>Claims and citations</h2><div id="claims"></div></article>
+</section>
+<section id="verify" aria-label="Repair and verify" hidden>
+<article class="card"><div class="cardtop"><h2 id="repairTitle"></h2><span class="overline">READ ONLY</span></div>
+<p id="repairExplanation"></p><div id="diff"></div>
+<div id="steps"></div></article>
+<article class="card"><div class="cardtop"><h2>Connection checks</h2><span class="overline" id="checkLabel"></span></div>
+<div id="checks"></div><p id="resultNote"></p></article>
+</section>
+<footer><span id="revision"></span><span>Snapshot only · Refresh after each Lab.ps1 run</span></footer>
+</main>
+<dialog id="inspector" aria-labelledby="recordHeading"><div class="cardtop"><h2 id="recordHeading">Source record</h2><button class="close" aria-label="Close record" id="dismiss">×</button></div><p id="source"></p><pre id="raw"></pre></dialog>
+<script type="application/octet-stream" id="caseData">__INCIDENT_PAYLOAD__</script>
+<script>/*INLINE_SCRIPT*/</script>
+</body></html>

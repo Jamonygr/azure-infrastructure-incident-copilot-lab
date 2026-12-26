@@ -1,0 +1,75 @@
+{
+  "id": "INC-042",
+  "synthetic": true,
+  "date": "2026-03-16",
+  "title": "Archive uploads have stalled",
+  "impact": "The export worker can no longer reach Blob Storage over the private path.",
+  "records": [
+    {
+      "id": "MON-01",
+      "source": "Azure Monitor",
+      "time": "2026-03-16T09:08:00Z",
+      "summary": "Last successful private connection",
+      "data": {
+        "probe": "vm-probe",
+        "vnet": "vnet-lab",
+        "host": "icarchive42.blob.core.windows.net",
+        "answer": "10.20.2.4",
+        "tls443": "passed"
+      }
+    },
+    {
+      "id": "ACT-06",
+      "source": "Activity Log",
+      "time": "2026-03-16T09:10:00Z",
+      "summary": "A network security group was updated",
+      "data": {
+        "resource": "rg-synthetic/nsg-probe",
+        "operation": "Microsoft.Network/networkSecurityGroups/write",
+        "status": "Succeeded",
+        "note": "The operation alone does not identify a rule change."
+      }
+    },
+    {
+      "id": "ACT-07",
+      "source": "Activity Log",
+      "time": "2026-03-16T09:12:00Z",
+      "summary": "The private DNS link was deleted",
+      "data": {
+        "resource": "rg-synthetic/privatelink.blob.core.windows.net/link-blob",
+        "vnet": "vnet-lab",
+        "operation": "Microsoft.Network/privateDnsZones/virtualNetworkLinks/delete",
+        "status": "Succeeded"
+      }
+    },
+    {
+      "id": "MON-03",
+      "source": "Azure Monitor",
+      "time": "2026-03-16T09:15:00Z",
+      "summary": "The VM received a non-private answer",
+      "data": {
+        "probe": "vm-probe",
+        "vnet": "vnet-lab",
+        "host": "icarchive42.blob.core.windows.net",
+        "answer": "192.0.2.20",
+        "tls443": "skipped"
+      }
+    },
+    {
+      "id": "ARG-12",
+      "source": "Resource Graph",
+      "time": "2026-03-16T09:18:00Z",
+      "summary": "Approved endpoint, no matching VNet link",
+      "data": {
+        "scope": "rg-synthetic",
+        "vnet": "vnet-lab",
+        "zone": "privatelink.blob.core.windows.net",
+        "endpoint": "pe-blob",
+        "connectionState": "Approved",
+        "endpointIp": "10.20.2.4",
+        "matchingLinks": 0,
+        "publicNetworkAccess": "Disabled"
+      }
+    }
+  ]
+}

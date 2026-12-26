@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars privately. Replace all three values.
+# Pass the public key in TF_VAR_ssh_public_key for the current session.
+subscription_id     = "00000000-0000-0000-0000-000000000000"
+resource_group_name = "rg-incident-sandbox"
+lab_id              = "replacewithid"
+# vm_size = "Standard_B1s"
