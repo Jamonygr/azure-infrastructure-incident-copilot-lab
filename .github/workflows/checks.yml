@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Playwright 1.57 ships Chromium dependencies for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CHECKPOINT_DISABLE: "1"
@@ -77,4 +78,6 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.57.0
           "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
-          NODE_PATH="$RUNNER_TEMP/qa/node_modules" node tests/dashboard.cjs
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          node tests/dashboard.cjs
+          pwsh -NoProfile -File ./tests/Run.ps1 -SkipAzureMocks -TestDashboard

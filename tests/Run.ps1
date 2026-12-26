@@ -1,6 +1,6 @@
 #Requires -Version 7.2
 [CmdletBinding()]
-param([switch]$SkipAzureMocks)
+param([switch]$SkipAzureMocks, [switch]$TestDashboard)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = Split-Path $PSScriptRoot
@@ -85,13 +85,20 @@ function Invoke-SimulatedChange([string]$Profile, [string]$Decision, [string]$Ex
 }
 Invoke-SimulatedChange healthy yes '2 added, 0 changed, 0 destroyed'
 & "$work/Lab.ps1" -Stage Baseline
+if ($TestDashboard) { Copy-Item -LiteralPath "$work/.lab/offline/index.html" -Destination "$work/Baseline.html" }
 Assert-LabError { & "$work/Lab.ps1" -Stage Incident } 'refuse to invent an outage'
 Invoke-SimulatedChange fault yes '0 added, 0 changed, 1 destroyed'
 & "$work/Lab.ps1" -Stage Incident
+if ($TestDashboard) { Copy-Item -LiteralPath "$work/.lab/offline/index.html" -Destination "$work/Incident.html" }
 Invoke-SimulatedChange healthy no 'cancelled'
 Assert-LabError { & "$work/Lab.ps1" -Stage Recovery } 'declining leaves the link absent'
 Invoke-SimulatedChange healthy yes '1 added, 0 changed, 0 destroyed'
 & "$work/Lab.ps1" -Stage Recovery
+if ($TestDashboard) {
+    Copy-Item -LiteralPath "$work/.lab/offline/index.html" -Destination "$work/Recovery.html"
+    node "$PSScriptRoot/dashboard.cjs" --exercise $work
+    if ($LASTEXITCODE) { throw 'Browser exercise failed.' }
+}
 $history = Get-Content -LiteralPath "$work/.lab/offline/history.json" -Raw | ConvertFrom-Json
 Assert-Lab ($history.checks.Baseline.tls -eq 'passed' -and $history.checks.Incident.tls -eq 'skipped' -and
     $history.checks.Recovery.tls -eq 'passed' -and $history.revision -eq 3) 'complete history'

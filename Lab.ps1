@@ -24,6 +24,7 @@ if ($Demo) {
     $run = @{ id = 'PREVIEW'; revision = 0; checks = @{ Baseline = Get-LabObservation $lab Baseline demo } }
     $lab.link_present = $false
 } else {
+    $Stage = [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($Stage.ToLowerInvariant())
     if ($UseModel -and $Stage -ne 'Incident') { throw 'Model analysis is available only during the incident.' }
     # This launcher never runs plan, apply or destroy. Read one named output only.
     $root = Join-Path $PSScriptRoot $track

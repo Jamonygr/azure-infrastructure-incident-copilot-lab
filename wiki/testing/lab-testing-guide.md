@@ -38,6 +38,7 @@ npm install --prefix .lab/qa --ignore-scripts --no-audit --no-fund playwright@1.
 $env:NODE_PATH = (Resolve-Path .lab/qa/node_modules).Path
 node .lab/qa/node_modules/playwright/cli.js install chromium --only-shell
 node tests/dashboard.cjs
+pwsh -NoProfile -File ./tests/Run.ps1 -SkipAzureMocks -TestDashboard
 ```
 
 Add `--capture` to regenerate the two documentation screenshots from synthetic data only. Compare the output before committing.

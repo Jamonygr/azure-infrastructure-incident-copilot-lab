@@ -13,6 +13,21 @@ const { pathToFileURL } = require("node:url");
     const page = await browser.newPage({offline: true, viewport:{ width:1320, height:1130 }});
     page.on("pageerror", e => issues.push(e.message));
     page.on("request", r => { if (!r.url().startsWith("file:")) issues.push(r.url()); });
+    if (process.argv[2] === "--exercise") {
+      for (const [i, stage] of ["Baseline","Incident","Recovery"].entries()) {
+        await page.goto(pathToFileURL(path.resolve(process.argv[3], stage + ".html")).href);
+        assert.deepEqual(issues, []);
+        assert.equal(await page.locator("#mode").innerText(), "Offline Terraform");
+        assert.equal(await page.locator("#state").innerText(), ["Baseline","Investigating","Checks passed"][i]);
+        await page.locator("#review").click({timeout:3000});
+        assert.equal(await page.locator("#checks .check small").count(), i + 1);
+        if (stage === "Incident") assert.match(await page.locator("#steps").textContent(), /healthy\.tfvars/);
+        if (stage === "Recovery") assert.doesNotMatch(await page.locator("#checks").innerText(), /Not captured/);
+        console.log("PASS  Browser snapshot for " + stage);
+      }
+      assert.deepEqual(issues, []);
+      return;
+    }
     await page.goto(pathToFileURL(path.join(root, ".lab", "demo", "index.html")).href);
     assert.deepEqual(issues, []);
     assert.equal(await page.locator("#timeline button").count(), 5);
