@@ -88,6 +88,13 @@ Invoke-SimulatedChange healthy yes '2 added, 0 changed, 0 destroyed'
 if ($TestDashboard) { Copy-Item -LiteralPath "$work/.lab/offline/index.html" -Destination "$work/Baseline.html" }
 Assert-LabError { & "$work/Lab.ps1" -Stage Incident } 'refuse to invent an outage'
 Invoke-SimulatedChange fault yes '0 added, 0 changed, 1 destroyed'
+$journalPath = "$work/.lab/offline/history.json"
+$savedJournal = Get-Content -Raw -LiteralPath $journalPath
+$stale = $savedJournal | ConvertFrom-Json -AsHashtable
+$stale.stamp = 'previous topology'
+$stale | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $journalPath
+Assert-LabError { & "$work/Lab.ps1" -Stage Incident } 'refuse a stale journal even with the same endpoint IP'
+Set-Content -LiteralPath $journalPath -Value $savedJournal
 & "$work/Lab.ps1" -Stage Incident
 if ($TestDashboard) { Copy-Item -LiteralPath "$work/.lab/offline/index.html" -Destination "$work/Incident.html" }
 Invoke-SimulatedChange healthy no 'cancelled'

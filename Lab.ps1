@@ -31,12 +31,15 @@ if ($Demo) {
     $raw = & terraform "-chdir=$root" output -json lab
     if ($LASTEXITCODE -ne 0) { throw 'No applied lab found. Follow the initial Terraform steps in the wiki.' }
     $lab = ($raw -join "`n") | ConvertFrom-Json -AsHashtable
+    # Bind evidence to this topology, even when a new VM reuses the same IP.
+    $instance = [Text.Encoding]::UTF8.GetBytes("$track/$($lab.instance)")
+    $stamp = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($instance))
     if ($Stage -eq 'Baseline') {
-        $run = @{ id = [guid]::NewGuid().ToString('N').Substring(0,8); revision = 0; checks = @{} }
+        $run = @{ id = [guid]::NewGuid().ToString('N').Substring(0,8); revision = 0; checks = @{}; stamp = $stamp }
     } else {
         if (!(Test-Path -LiteralPath $journal)) { throw 'Capture a healthy Baseline before injecting the fault.' }
         $run = Get-Content -Raw -LiteralPath $journal | ConvertFrom-Json -AsHashtable
-        if (!$run.checks.Contains('Baseline') -or $run.checks.Baseline.expected -ne $lab.endpoint_ip -or
+        if ($run['stamp'] -ne $stamp -or !$run.checks.Contains('Baseline') -or $run.checks.Baseline.expected -ne $lab.endpoint_ip -or
             ($Stage -eq 'Recovery' -and !$run.checks.Contains('Incident'))) { throw 'Missing matching baseline or incident. Start a fresh run.' }
         if ($Stage -eq 'Incident') { $run.checks.Remove('Recovery') }
     }
@@ -51,7 +54,8 @@ if ($Stage -eq 'Baseline') {
     $case.records = @($case.records | Where-Object id -eq 'MON-01')
     $run.review = $null
 }
-$data = @{ mode = $track; stage = $Stage; run = $run; case = $case; created = [DateTimeOffset]::UtcNow.ToString('u') }
+$display = @{ id = $run.id; revision = $run.revision; checks = $run.checks; review = $run.review }
+$data = @{ mode = $track; stage = $Stage; run = $display; case = $case; created = [DateTimeOffset]::UtcNow.ToString('u') }
 # Embed data as base64, never executable markup. The browser only renders via textContent.
 $payload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($data | ConvertTo-Json -Compress -Depth 16)))
 $markup = Get-Content -LiteralPath "$PSScriptRoot/dashboard/index.html" -Raw

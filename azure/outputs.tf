@@ -2,6 +2,7 @@ output "lab" {
   description = "Explicit non-secret metadata. The learner checks live results separately."
   value = {
     mode           = "azure"
+    instance       = azurerm_linux_virtual_machine.probe.virtual_machine_id
     hostname       = local.host
     endpoint_ip    = local.ip
     vm_name        = azurerm_linux_virtual_machine.probe.name

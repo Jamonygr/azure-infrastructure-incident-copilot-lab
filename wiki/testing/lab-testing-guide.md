@@ -49,6 +49,7 @@ Add `--capture` to regenerate the two documentation screenshots from synthetic d
 | --- | --- |
 | No applied output or wrong stage | Run `terraform -chdir=offline output -json lab` or use the Azure root. A plan alone changes no state. Capture Baseline before Incident and Incident before Recovery. |
 | Dashboard still shows a fault | Reopen the generated path printed by `Lab.ps1`. Check the mode, generation time and revision. The HTML file is a snapshot. |
+| Old baseline rejected | A new topology or VM can reuse the previous IP. Re-establish a healthy baseline after every rebuild. |
 | DNS still returns the old IP | Wait for cache expiry and link provisioning. Verify the VNet, link, zone group and A record. A custom resolver may need conditional forwarding. |
 | Azure observation times out | Check VM boot diagnostics and permissions. Look for recent `IC_PROBE` lines in the serial log. Verify UTC clock, image bootstrap and probe service. Never share raw logs. |
 | TLS fails at the right address | Inspect routes, egress rules, system clock and trust chain. Do not skip certificate validation. |
